@@ -2117,37 +2117,89 @@ section { padding: 120px 0; }
     margin-top: 30px;
   }
 
-  /* Five Pillars — become horizontal scroll tabs */
+  /* ----- Five Pillars: mobile redesign ----- */
   .pstudy {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 30px;
   }
   .ps-index { position: static; }
+  .ps-kick { font-size: 0.7rem; margin-bottom: 14px; letter-spacing: 2.5px; }
+
+  /* Horizontal scroll pill bar */
   .ps-nav {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(180px, 1fr);
+    display: flex;
     overflow-x: auto;
-    border-top: 1px solid rgba(255,255,255,0.15);
-    border-bottom: 1px solid rgba(255,255,255,0.15);
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    gap: 0;
+    scrollbar-width: none;
+    mask-image: linear-gradient(to right,
+      transparent 0,
+      #000 32px,
+      #000 calc(100% - 32px),
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(to right,
+      transparent 0,
+      #000 32px,
+      #000 calc(100% - 32px),
+      transparent 100%
+    );
   }
-  .ps-nav::-webkit-scrollbar { height: 2px; }
-  .ps-nav::-webkit-scrollbar-thumb { background: var(--orange); }
+  .ps-nav::-webkit-scrollbar { display: none; }
+
   .ps-nav label {
-    border-bottom: 0;
-    border-right: 1px solid rgba(255,255,255,0.12);
-    padding: 18px 16px;
+    flex: 0 0 auto;
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    padding: 18px 22px;
+    border: 0;
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
     scroll-snap-align: start;
-    min-height: 48px;
+    min-height: 58px;
+    white-space: nowrap;
+    position: relative;
+    transition: background .35s ease, color .35s ease;
   }
   .ps-nav label:last-child { border-right: 0; }
+  .ps-nav label:hover { background: rgba(255, 255, 255, 0.04); }
+
+  /* active pill indicator */
   .ps-nav label::before {
-    left: 0; right: 0; bottom: 0; top: auto;
-    width: 100%; height: 2px;
+    left: 22px;
+    right: 22px;
+    top: auto;
+    bottom: 0;
+    width: auto;
+    height: 2px;
     transform: scaleX(0);
     transform-origin: left;
+  }
+
+  /* Horizontal overrides for the pill layout */
+  .ps-n {
+    grid-row: auto;
+    padding-top: 0;
+    font-size: 0.78rem;
+    letter-spacing: 1.8px;
+  }
+  .ps-name {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .ps-sub { display: none; }
+
+  /* checked state: orange tint background */
+  #ps1:checked ~ .ps-index .ps-nav label[for="ps1"],
+  #ps2:checked ~ .ps-index .ps-nav label[for="ps2"],
+  #ps3:checked ~ .ps-index .ps-nav label[for="ps3"],
+  #ps4:checked ~ .ps-index .ps-nav label[for="ps4"],
+  #ps5:checked ~ .ps-index .ps-nav label[for="ps5"] {
+    background: rgba(245, 166, 35, 0.08);
   }
   #ps1:checked ~ .ps-index .ps-nav label[for="ps1"]::before,
   #ps2:checked ~ .ps-index .ps-nav label[for="ps2"]::before,
@@ -2156,10 +2208,28 @@ section { padding: 120px 0; }
   #ps5:checked ~ .ps-index .ps-nav label[for="ps5"]::before {
     transform: scaleX(1);
   }
-  .ps-name { font-size: 1.05rem; }
-  .ps-sub  { font-size: 0.68rem; }
-  .ps-phead { grid-template-columns: 1fr; gap: 24px; }
-  .ps-pprice { text-align: left; }
+
+  /* Detail panel — tighter on tablet */
+  .ps-phead {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding-bottom: 30px;
+    margin-bottom: 30px;
+  }
+  .ps-pprice {
+    text-align: left;
+    min-width: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 16px 18px;
+  }
+  .ps-phead h3 { font-size: clamp(2.2rem, 5vw, 3rem); }
+  .ps-plead { font-size: 1.05rem; margin-bottom: 32px; }
+  .ps-pfoot {
+    padding-top: 22px;
+  }
 
   /* Values */
   .val {
@@ -2307,26 +2377,64 @@ section { padding: 120px 0; }
   .eco-pin-3 { bottom: 42%; left: -6%; }
   .eco-pin-4 { bottom: 42%; right: -6%; }
 
-  /* Five Pillars panel */
-  .ps-nav { grid-auto-columns: minmax(150px, 1fr); }
-  .ps-pscope { grid-template-columns: 1fr; gap: 12px; margin-bottom: 32px; }
-  .ps-phead {
-    padding-bottom: 24px;
-    margin-bottom: 24px;
-    gap: 18px;
+  /* ----- Five Pillars — phone ----- */
+  .pstudy { gap: 26px; }
+  .ps-kick { font-size: 0.66rem; margin-bottom: 12px; letter-spacing: 2.2px; }
+  .ps-nav label {
+    padding: 15px 18px;
+    gap: 8px;
+    min-height: 52px;
   }
-  .ps-phead h3 { font-size: 2rem; letter-spacing: -0.8px; }
-  .ps-pkick { font-size: 0.68rem; margin-bottom: 10px; }
-  .ps-ptag { font-size: 0.8rem; }
-  .ps-plead { font-size: 1rem; margin-bottom: 28px; }
-  .ps-pprice { padding: 14px 16px; min-width: 0; width: 100%; }
+  .ps-nav label::before { left: 18px; right: 18px; }
+  .ps-n { font-size: 0.72rem; letter-spacing: 1.6px; }
+  .ps-name { font-size: 0.94rem; }
+
+  .ps-phead {
+    padding-bottom: 22px;
+    margin-bottom: 22px;
+    gap: 16px;
+  }
+  .ps-phead h3 {
+    font-size: clamp(1.9rem, 7vw, 2.4rem);
+    letter-spacing: -0.8px;
+    line-height: 1.02;
+  }
+  .ps-pkick { font-size: 0.66rem; margin-bottom: 10px; letter-spacing: 2.5px; }
+  .ps-ptag { font-size: 0.76rem; letter-spacing: 2px; }
+  .ps-plead { font-size: 0.98rem; margin-bottom: 26px; line-height: 1.6; }
+  .ps-pprice {
+    padding: 12px 16px;
+    min-width: 0;
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .ps-pprice span { margin-bottom: 0; font-size: 0.64rem; }
+  .ps-pprice strong { font-size: 1.15rem; }
+  .ps-pprice em { font-size: 0.7rem; margin-top: 0; width: 100%; }
+
+  .ps-pscope {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .ps-pscope li {
+    padding-left: 24px;
+    font-size: 0.94rem;
+  }
+  .ps-pscope li::before { width: 14px; top: 9px; }
+
   .ps-pfoot {
     flex-direction: column;
     align-items: stretch;
     gap: 14px;
     padding-top: 20px;
   }
-  .ps-pcta { justify-content: center; }
+  .ps-pfoot > span { font-size: 0.86rem; text-align: center; }
+  .ps-pcta { justify-content: center; padding: 14px 20px; }
 
   /* How it works */
   .how-steps { grid-template-columns: 1fr; gap: 36px; }

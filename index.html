@@ -806,10 +806,23 @@
       let timer = null;
       const INTERVAL = 3000;
 
+      const scrollActiveIntoView = (i) => {
+        const label = document.querySelector(`.ps-nav label[for="${radios[i].id}"]`);
+        if (!label) return;
+        // only scroll on small screens where .ps-nav is horizontal
+        const nav = label.closest('.ps-nav');
+        if (!nav || nav.scrollWidth <= nav.clientWidth) return;
+        const navRect = nav.getBoundingClientRect();
+        const labelRect = label.getBoundingClientRect();
+        const offset = labelRect.left - navRect.left - (navRect.width - labelRect.width) / 2;
+        nav.scrollBy({ left: offset, behavior: 'smooth' });
+      };
+
       const advance = () => {
         current = (current + 1) % radios.length;
         radios[current].checked = true;
         radios[current].dispatchEvent(new Event('change', { bubbles: true }));
+        scrollActiveIntoView(current);
       };
 
       const start = () => {
